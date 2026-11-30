@@ -4,7 +4,7 @@
   "ufuk_mum": 16,
   "kuyruk": 0.05,
   "alt_esik": 0.43385145184036106,
-  "ust_esik": 0.5992763342846724,
+  "ust_esik": 0.5991901962517913,
   "ozellikler": [
     "getiri_1",
     "getiri_2",
@@ -45,5 +45,6 @@
     "fvg_boyut"
   ],
   "egitim_son_mum": "2026-11-13 17:45 UTC",
-  "egitim_mum_sayisi": 416909
+  "egitim_mum_sayisi": 416909,
+  "auc_son_iki_yil": 0.5163
 }
