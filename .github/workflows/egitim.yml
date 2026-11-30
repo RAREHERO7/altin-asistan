@@ -43,8 +43,8 @@ jobs:
         run: |
           git add veri/model_15m_u16.json veri/model_15m_u16_agaclar.npz durum/egitim.json
           if ! git diff --cached --quiet; then
-            git config user.name "altin-asistan"
-            git config user.email "altin-asistan@users.noreply.github.com"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Haftalik yeniden egitim"
             git pull --rebase -q
             git push
