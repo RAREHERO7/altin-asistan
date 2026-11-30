@@ -1,0 +1,51 @@
+name: egitim
+
+# Haftada bir, piyasa kapaliyken (Pazar sabahi) model guncel veriyle yeniden egitilir.
+# Yeni model kontrolden gecerse veri/ altindaki dosyalar degisir ve canli dongu
+# bir sonraki turda onu kullanir; gecemezse eski model kalir.
+on:
+  schedule:
+    - cron: "20 6 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: egitim
+  cancel-in-progress: false
+
+jobs:
+  egit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-egitim.txt
+      # Gecmis yillarin arsivleri degismez; her hafta yeniden indirmemek icin saklanir.
+      - uses: actions/cache@v4
+        with:
+          path: veri/histdata
+          key: histdata-${{ github.run_id }}
+          restore-keys: histdata-
+      - run: pip install -r requirements-egitim.txt
+      - name: Yeniden egit
+        run: python egit_bulut.py
+        env:
+          ALTIN_BULUT: "1"
+          NTFY_KONU: ${{ secrets.NTFY_KONU }}
+          NTFY_DURUM_KONU: ${{ secrets.NTFY_DURUM_KONU }}
+      - name: Modeli ve egitim gunlugunu depoya isle
+        run: |
+          git add veri/model_15m_u16.json veri/model_15m_u16_agaclar.npz durum/egitim.json
+          if ! git diff --cached --quiet; then
+            git config user.name "altin-asistan"
+            git config user.email "altin-asistan@users.noreply.github.com"
+            git commit -m "Haftalik yeniden egitim"
+            git pull --rebase -q
+            git push
+          fi

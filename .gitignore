@@ -1,3 +1,5 @@
 __pycache__/
 *.db
 ayarlar.env
+veri/histdata/
+veri/_yeni_agaclar.npz
