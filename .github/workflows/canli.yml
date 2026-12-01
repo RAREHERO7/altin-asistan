@@ -1,26 +1,54 @@
 name: canli
 
-# Mumlar :00 :15 :30 :45'te kapanir, fiyat verisi ~10 dakika gecikmeli gelir;
-# bu yuzden her kapanistan 13 dakika sonra bakilir. GitHub zamanlamayi yogun
-# saatlerde geciktirebilir.
+# ZINCIR: GitHub'in zamanlayicisi bu depoda turlari baslatmadigi icin dongu kendi
+# kendini surdurur. Her tur "bekleme" ortaminda 13 dakika bekler (beklerken makine
+# kullanilmaz), sonra once siradaki turu baslatir, ardindan kendi isini yapar.
+# 13 dakika, mumlarin 15 dakikalik araligindan kisa oldugu icin hicbir mum atlanmaz.
+#
+# Zincir koparsa: Actions sekmesinde bu is akisini "Run workflow" ile bir kez
+# calistirmak yeterlidir. Asagidaki zamanlama satiri, GitHub'in zamanlayicisi bir
+# gun calisirsa zinciri kendiliginden yeniden baslatsin diye durur.
 on:
   schedule:
     - cron: "13,28,43,58 * * * *"
   workflow_dispatch:
+    inputs:
+      zincir:
+        description: "evet: 13 dakika bekle, calis, siradakini baslat. hayir: hemen bir kez calis."
+        default: "evet"
 
 permissions:
   contents: write
-
-# Iki tur ayni anda calisip gunlugu cakistirmasin.
-concurrency:
-  group: canli
-  cancel-in-progress: false
+  actions: write
 
 jobs:
   tur:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
+    # 'bekleme' ortaminda 13 dakikalik bekleme suresi tanimlidir; 'hemen' ortaminda yoktur.
+    environment: ${{ github.event.inputs.zincir == 'evet' && 'bekleme' || 'hemen' }}
     steps:
+      - name: Siradaki turu baslat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Bekleyen ya da calisan baska bir tur yoksa siradakini baslat.
+          # Sorgu basarisiz olursa yine baslat: zincirin kopmasi, cift calismasindan kotudur.
+          BEKLEYEN=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow canli.yml --limit 30 \
+            --json databaseId,status \
+            --jq "[.[] | select(.status != \"completed\" and .databaseId != $GITHUB_RUN_ID)] | length" || echo 0)
+          echo "bekleyen baska tur: $BEKLEYEN"
+          if [ "$BEKLEYEN" = "0" ]; then
+            gh workflow run canli.yml --repo "$GITHUB_REPOSITORY" -f zincir=evet
+          fi
+          # Haftalik egitim: Pazar gunu ve son egitimin uzerinden 5 gunden fazla gectiyse.
+          if [ "$(date -u +%u)" = "7" ]; then
+            SON=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow egitim.yml --limit 1 \
+              --json createdAt --jq '.[0].createdAt // "1970-01-01T00:00:00Z"' || echo "")
+            if [ -n "$SON" ] && [ $(( $(date -u +%s) - $(date -u -d "$SON" +%s) )) -gt 432000 ]; then
+              gh workflow run egitim.yml --repo "$GITHUB_REPOSITORY"
+            fi
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
