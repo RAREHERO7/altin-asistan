@@ -38,5 +38,25 @@
   "dogru": 1,
   "spot_cikis": null,
   "spot_getiri": null
+ },
+ {
+  "id": 3,
+  "ts": 1796334300,
+  "periyot": "15m",
+  "karar": "AL",
+  "guven": 0.6177850508419658,
+  "bitis_ts": 1796348700,
+  "giris": null,
+  "cikis": null,
+  "spot_fiyat": 3733.34,
+  "spot_makas": 0.6619999999998072,
+  "beklenen_oynama": 46.95216966711956,
+  "gerekce": "20 günlük trend aşağı | Fiyat 20 günlük aralığın %43'inde | Önceki gün zirvesinin üstünde",
+  "model_surumu": "hgb-15m-u16-canli-20261130",
+  "sonuc_ts": null,
+  "sonuc_getiri": null,
+  "dogru": null,
+  "spot_cikis": null,
+  "spot_getiri": null
  }
 ]
