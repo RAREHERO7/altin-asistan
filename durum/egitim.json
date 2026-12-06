@@ -18,5 +18,15 @@
   "auc_son_iki_yil": 0.5163,
   "alt_esik": 0.4339,
   "ust_esik": 0.5992
+ },
+ {
+  "tarih": "2026-12-06T15:43:16Z",
+  "kabul": true,
+  "neden": null,
+  "veri_son_mum": "2026-11-13 21:45 UTC",
+  "mum_sayisi": 416925,
+  "auc_son_iki_yil": 0.5163,
+  "alt_esik": 0.4339,
+  "ust_esik": 0.5992
  }
 ]
