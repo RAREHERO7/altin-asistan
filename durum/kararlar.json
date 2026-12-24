@@ -266,17 +266,17 @@
   "karar": "SAT",
   "guven": 0.36933214290038296,
   "bitis_ts": 1798083000,
-  "giris": null,
-  "cikis": null,
+  "giris": 3643.10009765625,
+  "cikis": 3647.5,
   "spot_fiyat": 3627.525,
   "spot_makas": 0.6620000000002619,
   "beklenen_oynama": 26.178254500679348,
   "gerekce": "20 günlük trend aşağı | Önceki günün aralığı içinde",
   "model_surumu": "hgb-15m-u16-canli-20261220",
-  "sonuc_ts": null,
-  "sonuc_getiri": null,
-  "dogru": null,
-  "spot_cikis": null,
-  "spot_getiri": null
+  "sonuc_ts": 1798083000,
+  "sonuc_getiri": -0.001389449152661708,
+  "dogru": 0,
+  "spot_cikis": 3635.48,
+  "spot_getiri": -0.0023754488253010493
  }
 ]
