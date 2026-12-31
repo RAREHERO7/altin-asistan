@@ -386,17 +386,17 @@
   "karar": "AL",
   "guven": 0.6148021108274907,
   "bitis_ts": 1798700400,
-  "giris": null,
-  "cikis": null,
+  "giris": 3549.199951171875,
+  "cikis": 3581.699951171875,
   "spot_fiyat": 3549.2799999999997,
   "spot_makas": 0.6579999999999018,
   "beklenen_oynama": 23.42171577785326,
   "gerekce": "20 günlük trend aşağı | Fiyat 20 günlük aralığın %0'inde | Önceki gün dibinin altında",
   "model_surumu": "hgb-15m-u16-canli-20261227",
-  "sonuc_ts": null,
-  "sonuc_getiri": null,
-  "dogru": null,
-  "spot_cikis": null,
-  "spot_getiri": null
+  "sonuc_ts": 1798700400,
+  "sonuc_getiri": 0.008971599357056935,
+  "dogru": 1,
+  "spot_cikis": 3564.09,
+  "spot_getiri": 0.003987287562548038
  }
 ]
